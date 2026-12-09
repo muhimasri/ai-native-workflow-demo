@@ -1,0 +1,19 @@
+{
+  "name": "ai-native-workflow-demo-server",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^2.1.9"
+  },
+  "private": true,
+  "type": "module"
+}

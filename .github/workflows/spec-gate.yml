@@ -1,0 +1,52 @@
+# spec-gate: no approved spec, no merge.
+#
+# Runs on every pull request to main. A PR that only touches workflow/ files
+# is a spec PR and passes (its approval comes from CODEOWNERS review).
+# Any other PR must carry a ticket key in its branch name, and the spec for
+# that key must already be on main with "Status: Approved".
+#
+# The spec is read from main, never from the PR branch, so nobody can
+# self-approve by editing the status line on their own branch.
+# Make this check required in the branch protection rule for main.
+
+name: spec-gate
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  spec-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require an approved spec on main
+        env:
+          BRANCH: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          git fetch --quiet origin "$BASE"
+          CHANGED=$(git diff --name-only "origin/$BASE...HEAD")
+          if [ -z "$(echo "$CHANGED" | grep -v '^workflow/')" ]; then
+            echo "Spec-only PR: approval comes from the designated reviewers."
+            exit 0
+          fi
+
+          KEY=$(echo "$BRANCH" | grep -oE '[A-Z]+-[0-9]+' | head -1)
+          if [ -z "$KEY" ]; then
+            echo "::error::No ticket key in branch name '$BRANCH' (expected feature/KEY-123-slug)."
+            exit 1
+          fi
+
+          SPEC="workflow/specs/spec-$KEY.md"
+          if ! git show "origin/$BASE:$SPEC" > /tmp/spec.md 2>/dev/null; then
+            echo "::error::$KEY has no spec on $BASE. Open a spec PR (spec/$KEY) and get it approved first."
+            exit 1
+          fi
+          if ! grep -q '^Status: Approved' /tmp/spec.md; then
+            echo "::error::$KEY spec on $BASE is not approved."
+            exit 1
+          fi
+          echo "$KEY has an approved spec on $BASE."

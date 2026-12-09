@@ -1,0 +1,11 @@
+{
+  "name": "ai-native-workflow-demo",
+  "private": true,
+  "scripts": {
+    "test": "npm test --prefix server && npm test --prefix client",
+    "build": "npm run build --prefix client",
+    "check": "npm test && npm run build",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client"
+  }
+}

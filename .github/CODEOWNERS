@@ -1,0 +1,7 @@
+# Specs and plans need a designated approver. Merging a spec PR is what approves a spec.
+/workflow/        @muhimasri
+
+# The guardrails themselves are reviewed like code.
+/.claude/         @muhimasri
+/.agents/         @muhimasri
+/.github/         @muhimasri
