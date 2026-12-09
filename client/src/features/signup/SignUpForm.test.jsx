@@ -28,4 +28,44 @@ describe("SignUpForm", () => {
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ email: "ana@example.com", password: "a-long-enough-password" });
     expect(screen.queryByRole("form", { name: "Create your account" })).not.toBeInTheDocument();
   });
+
+  it("shows client-side errors under each input and sends nothing", async () => {
+    globalThis.fetch = vi.fn();
+    render(<SignUpForm />);
+
+    await fillAndSubmit("ana@", "short");
+
+    const email = screen.getByLabelText("Email");
+    expect(email).toHaveAttribute("aria-invalid", "true");
+    expect(email).toHaveAccessibleDescription("Enter a valid email address");
+    expect(screen.getByLabelText("Password")).toHaveAccessibleDescription("Password must be at least 12 characters");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("shows the server's field errors under the matching input", async () => {
+    mockFetchOnce(400, { error: { code: "VALIDATION_FAILED", message: "Some fields are invalid", fields: { email: "Enter a valid email address" } } });
+    render(<SignUpForm />);
+
+    await fillAndSubmit("ana@example.com", "a-long-enough-password");
+
+    expect(await screen.findByText("Enter a valid email address")).toBeInTheDocument();
+    expect(screen.getByLabelText("Email")).toHaveAccessibleDescription("Enter a valid email address");
+    expect(screen.getByLabelText("Password")).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("drops a stale server error once the client finds new errors", async () => {
+    mockFetchOnce(400, { error: { code: "VALIDATION_FAILED", message: "Some fields are invalid", fields: { email: "Enter a valid email address" } } });
+    render(<SignUpForm />);
+    const user = userEvent.setup();
+
+    await fillAndSubmit("ana@example.com", "a-long-enough-password");
+    await screen.findByText("Enter a valid email address");
+
+    await user.clear(screen.getByLabelText("Password"));
+    await user.type(screen.getByLabelText("Password"), "short");
+    await user.click(screen.getByRole("button", { name: "Create account" }));
+
+    expect(screen.getByLabelText("Password")).toHaveAccessibleDescription("Password must be at least 12 characters");
+    expect(screen.queryByText("Enter a valid email address")).not.toBeInTheDocument();
+  });
 });

@@ -10,7 +10,7 @@ Branch: feature/DEMO-12-email-signup
       Covers AC1, AC5, AC6.
       *Human-verify:* run both dev servers, create an account in the browser, see the success message.
 
-- [ ] **Task 2: Validation on both sides**
+- [x] **Task 2: Validation on both sides**
       Server: full `signupSchema` rules (trim, lower-case, email format, ≤ 254; password 12–128).
       Client: `validateSignUp.js` with the same rules, run on submit; server `fields` errors mapped under the matching input with `aria-invalid` and `aria-describedby`.
       Tests: each 400 field, boundary lengths, normalisation; client-side errors block the request; server field errors render under the right input.
