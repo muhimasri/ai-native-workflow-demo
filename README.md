@@ -19,6 +19,18 @@ flowchart TD
   R -.-> P
 ```
 
+## Two tickets, two stages
+
+| Ticket | Where it is | What to look at |
+| --- | --- | --- |
+| **DEMO-12** Sign up with email | Done: spec approved, 4/4 tasks, verified, PR merged | [plan](workflow/plans/plan-DEMO-12.md) (grilling log) → [spec](workflow/specs/spec-DEMO-12.md) (diagram) → [tasks](workflow/tasks/tasks-DEMO-12.md) (all ticked) → [review packet](workflow/reviews/review-DEMO-12.md) (AC verdicts, blast radius, merge danger) → [retro](workflow/retros/retro-DEMO-12.md) → [architecture review](workflow/architecture/architecture-review-2026-12-08.md) |
+| **DEMO-13** Sign up with Google | In flight: spec PR open, feature PR open with 1/3 tasks | The feature PR's **spec-gate is red** until the spec PR is approved and merged. The spec changed during Task 1 (see its Changelog): a security review found a hijacking risk, and the fix went back into the spec. |
+
+Things worth noticing:
+- **Reviews find real issues.** DEMO-12's per-task reviews caught a silent overwrite and a race condition; the spec-verifier caught missing tests that both per-task reviews let through. Each fix has a test that was seen failing first.
+- **The retro turns findings into checks.** Two of DEMO-12's findings had one root cause; the retro proposes a review standard and a mechanical check so nobody writes the same comment again.
+- **Commit history reads like the tasks file:** one commit per slice, each with its tick.
+
 ## Where to look
 
 | What | Where |
