@@ -11,3 +11,40 @@
   border-radius: 12px;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+.field input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #b8c4d3;
+  border-radius: 8px;
+  font: inherit;
+}
+.field input[aria-invalid="true"] {
+  border-color: #c0392b;
+}
+.field-error,
+.form-error {
+  margin: 0;
+  color: #c0392b;
+  font-size: 0.9rem;
+}
+.form-error {
+  margin-bottom: 1rem;
+}
+button[type="submit"] {
+  width: 100%;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: #14304f;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

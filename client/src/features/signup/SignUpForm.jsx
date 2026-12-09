@@ -31,6 +31,7 @@ export default function SignUpForm() {
     return <p role="status">Account created for {user.email}.</p>;
   }
 
+  const submitting = status === "submitting";
   const errors = Object.keys(clientErrors).length > 0 ? clientErrors : fieldErrors;
 
   function update(event) {
@@ -39,6 +40,7 @@ export default function SignUpForm() {
 
   function submit(event) {
     event.preventDefault();
+    if (submitting) return;
     const found = validateSignUp(values);
     setClientErrors(found);
     if (Object.keys(found).length === 0) signUp(values);
@@ -62,7 +64,9 @@ export default function SignUpForm() {
         onChange={update}
         error={errors.password}
       />
-      <button type="submit">Create account</button>
+      <button type="submit" disabled={submitting}>
+        {submitting ? "Creating account…" : "Create account"}
+      </button>
     </form>
   );
 }

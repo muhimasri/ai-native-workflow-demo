@@ -81,4 +81,44 @@ describe("SignUpForm", () => {
     expect(screen.getByLabelText("Password")).toHaveAccessibleDescription("Password must be at least 12 characters");
     expect(screen.queryByText("Enter a valid email address")).not.toBeInTheDocument();
   });
+
+  describe("pending and failure states", () => {
+    it("disables the button while the request is in flight and sends one request", async () => {
+      let resolve;
+      globalThis.fetch = vi.fn(() => new Promise((r) => (resolve = r)));
+      render(<SignUpForm />);
+      const user = userEvent.setup();
+      await user.type(screen.getByLabelText("Email"), "ana@example.com");
+      await user.type(screen.getByLabelText("Password"), "a-long-enough-password");
+
+      await user.click(screen.getByRole("button", { name: "Create account" }));
+      const pending = screen.getByRole("button", { name: "Creating account…" });
+      expect(pending).toBeDisabled();
+      await user.click(pending);
+      expect(fetch).toHaveBeenCalledTimes(1);
+
+      resolve({ ok: true, status: 201, json: async () => ({ id: "1", email: "ana@example.com" }) });
+      expect(await screen.findByRole("status")).toHaveTextContent("Account created for ana@example.com.");
+    });
+
+    it("shows a generic message on a 500 and re-enables the button", async () => {
+      mockFetchOnce(500, { error: { code: "INTERNAL", message: "Something went wrong" } });
+      render(<SignUpForm />);
+
+      await fillAndSubmit("ana@example.com", "a-long-enough-password");
+
+      expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+      expect(screen.getByRole("button", { name: "Create account" })).toBeEnabled();
+    });
+
+    it("shows a generic message when the network fails and re-enables the button", async () => {
+      globalThis.fetch = vi.fn().mockRejectedValueOnce(new TypeError("Failed to fetch"));
+      render(<SignUpForm />);
+
+      await fillAndSubmit("ana@example.com", "a-long-enough-password");
+
+      expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+      expect(screen.getByRole("button", { name: "Create account" })).toBeEnabled();
+    });
+  });
 });

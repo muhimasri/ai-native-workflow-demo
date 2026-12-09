@@ -6,6 +6,7 @@ import { useState } from "react";
 import { postJson, ApiError } from "../../api/client.js";
 
 export const CONFLICT_MESSAGE = "An account with this email already exists. Use a different email or sign in.";
+export const GENERIC_MESSAGE = "Something went wrong. Please try again.";
 
 /**
  * Owns the sign-up request: its status, the created account and the server's errors.
@@ -42,7 +43,8 @@ export function useSignUp() {
     }
   }
 
-  const formError = error instanceof ApiError && error.code === "CONFLICT" ? CONFLICT_MESSAGE : null;
+  let formError = null;
+  if (error) formError = error instanceof ApiError && error.code === "CONFLICT" ? CONFLICT_MESSAGE : GENERIC_MESSAGE;
 
   return { status, user, fieldErrors, error, formError, signUp };
 }

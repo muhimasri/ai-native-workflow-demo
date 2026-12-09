@@ -24,7 +24,7 @@ Branch: feature/DEMO-12-email-signup
       Covers AC4, AC8.
       *Human-verify:* none.
 
-- [ ] **Task 4: Pending and failure states**
+- [x] **Task 4: Pending and failure states**
       Client: disabled "Creating account…" button while submitting; generic message on network failure or 500, button re-enabled.
       Tests: pending state, double submit sends one request, 500 and network error messages.
       Covers AC9.
