@@ -19,4 +19,8 @@ describe("password hashing", () => {
   it("returns false for a malformed stored value", async () => {
     expect(await verifyPassword("anything", "not-a-hash")).toBe(false);
   });
+
+  it("returns false for an account with no password hash, such as one created with Google", async () => {
+    expect(await verifyPassword("anything-at-all", null)).toBe(false);
+  });
 });
