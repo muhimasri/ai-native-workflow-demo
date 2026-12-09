@@ -1,9 +1,9 @@
 # Tasks: DEMO-12: Sign up with email and password
 
 Spec: workflow/specs/spec-DEMO-12.md
-Branch: (set by /implement-task on task 1)
+Branch: feature/DEMO-12-email-signup
 
-- [ ] **Task 1: Walking skeleton: create an account end to end**
+- [x] **Task 1: Walking skeleton: create an account end to end**
       Server: `user.repository.js`, `password.js` (scrypt), `user.service.js` (`createUser` without the duplicate check yet), `signup.schema.js` with only "email is a string, password is a string", `signup.routes.js`, `signup.controller.js`, mounted at `/api/signup` in `app.js`; `createApp({ userRepository })`.
       Client: `features/signup/useSignUp.js` and `SignUpForm.jsx` with the two inputs and the button; success replaces the form; rendered in `App.jsx`.
       Tests: 201 response shape and storage, password stored as a hash and never returned, hash/verify unit tests; the form submits and shows the success message.
