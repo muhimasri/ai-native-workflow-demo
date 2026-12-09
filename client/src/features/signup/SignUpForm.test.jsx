@@ -53,6 +53,19 @@ describe("SignUpForm", () => {
     expect(screen.getByLabelText("Password")).not.toHaveAttribute("aria-invalid");
   });
 
+  it("shows the conflict message and keeps what the user typed", async () => {
+    mockFetchOnce(409, { error: { code: "CONFLICT", message: "An account with this email already exists" } });
+    render(<SignUpForm />);
+
+    await fillAndSubmit("ana@example.com", "a-long-enough-password");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "An account with this email already exists. Use a different email or sign in.",
+    );
+    expect(screen.getByLabelText("Email")).toHaveValue("ana@example.com");
+    expect(screen.getByLabelText("Password")).toHaveValue("a-long-enough-password");
+  });
+
   it("drops a stale server error once the client finds new errors", async () => {
     mockFetchOnce(400, { error: { code: "VALIDATION_FAILED", message: "Some fields are invalid", fields: { email: "Enter a valid email address" } } });
     render(<SignUpForm />);

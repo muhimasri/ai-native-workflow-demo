@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createUserRepository } from "../src/repositories/user.repository.js";
+import { createUserRepository, DuplicateEmailError } from "../src/repositories/user.repository.js";
 
 describe("user repository", () => {
   it("finds an inserted user by email", () => {
@@ -12,7 +12,7 @@ describe("user repository", () => {
   it("refuses to overwrite an existing email", () => {
     const users = createUserRepository();
     const first = users.insert({ email: "ana@example.com", passwordHash: "h1" });
-    expect(() => users.insert({ email: "ana@example.com", passwordHash: "h2" })).toThrow();
+    expect(() => users.insert({ email: "ana@example.com", passwordHash: "h2" })).toThrow(DuplicateEmailError);
     expect(users.findByEmail("ana@example.com")).toEqual(first);
   });
 });

@@ -25,7 +25,7 @@ function Field({ id, label, error, ...inputProps }) {
 export default function SignUpForm() {
   const [values, setValues] = useState({ email: "", password: "" });
   const [clientErrors, setClientErrors] = useState({});
-  const { status, user, fieldErrors, signUp } = useSignUp();
+  const { status, user, fieldErrors, formError, signUp } = useSignUp();
 
   if (status === "success") {
     return <p role="status">Account created for {user.email}.</p>;
@@ -46,6 +46,11 @@ export default function SignUpForm() {
 
   return (
     <form onSubmit={submit} noValidate aria-label="Create your account">
+      {formError && (
+        <p role="alert" className="form-error">
+          {formError}
+        </p>
+      )}
       <Field id="signup-email" label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={update} error={errors.email} />
       <Field
         id="signup-password"

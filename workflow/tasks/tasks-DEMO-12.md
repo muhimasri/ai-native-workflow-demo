@@ -17,7 +17,7 @@ Branch: feature/DEMO-12-email-signup
       Covers AC2, AC3, AC7.
       *Human-verify:* none.
 
-- [ ] **Task 3: One account per email**
+- [x] **Task 3: One account per email**
       Server: `findByEmail` check in `createUser` returning `null`; the controller maps it to 409 CONFLICT.
       Client: the conflict message, keeping the typed values.
       Tests: duplicate and different-case duplicate return 409 and store nothing new; the form shows the conflict message.

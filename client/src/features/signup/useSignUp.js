@@ -5,6 +5,8 @@
 import { useState } from "react";
 import { postJson, ApiError } from "../../api/client.js";
 
+export const CONFLICT_MESSAGE = "An account with this email already exists. Use a different email or sign in.";
+
 /**
  * Owns the sign-up request: its status, the created account and the server's errors.
  * @returns {{
@@ -12,6 +14,7 @@ import { postJson, ApiError } from "../../api/client.js";
  *   user: { email: string } | null,
  *   fieldErrors: Record<string, string>,
  *   error: Error | null,
+ *   formError: string | null,
  *   signUp(values: { email: string, password: string }): Promise<void>
  * }}
  */
@@ -39,5 +42,7 @@ export function useSignUp() {
     }
   }
 
-  return { status, user, fieldErrors, error, signUp };
+  const formError = error instanceof ApiError && error.code === "CONFLICT" ? CONFLICT_MESSAGE : null;
+
+  return { status, user, fieldErrors, error, formError, signUp };
 }
