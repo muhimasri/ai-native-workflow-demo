@@ -3,7 +3,7 @@
 Spec: workflow/specs/spec-DEMO-13.md
 Branch: feature/DEMO-13-google-signup
 
-- [ ] **Task 1: Server: Google sign-up endpoint**
+- [x] **Task 1: Server: Google sign-up endpoint**
       Server: `ErrorCode.UNAUTHORIZED`; `google-verifier.js` wrapping `google-auth-library`; repository `insert` with `googleId` and `linkGoogle`; `user.service.signUpWithGoogle`; `google-signup.schema.js`, route and controller; `createApp({ googleVerifier })` mounts the route only when given; `index.js` reads `GOOGLE_CLIENT_ID`; `.env.example`.
       Tests: 201 new, 200 for a password account and a Google account, 401 for each rejection kind, 400, 409, the concurrent case, 404 when not configured; service tests; verifier unit test with a stubbed client.
       Covers AC1–AC7 (server side of AC7).

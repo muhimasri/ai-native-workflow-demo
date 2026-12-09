@@ -15,4 +15,13 @@ describe("user repository", () => {
     expect(() => users.insert({ email: "ana@example.com", passwordHash: "h2" })).toThrow(DuplicateEmailError);
     expect(users.findByEmail("ana@example.com")).toEqual(first);
   });
+
+  it("links a Google id and clears the password hash", () => {
+    const users = createUserRepository();
+    users.insert({ email: "ana@example.com", passwordHash: "h1" });
+
+    users.linkGoogle("ana@example.com", "g-ana");
+
+    expect(users.findByEmail("ana@example.com")).toMatchObject({ googleId: "g-ana", passwordHash: null });
+  });
 });
